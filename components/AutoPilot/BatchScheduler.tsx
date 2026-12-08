@@ -292,7 +292,7 @@ export const BatchScheduler: React.FC<BatchSchedulerProps> = ({
     });
 
     try {
-      const res = await fetch(`/api/cron/daily-post?type=${type}`, { method: 'GET' });
+      const res = await fetch(`/api/cron/daily-post?type=${type}&manual=true`, { method: 'GET' });
       const data = await res.json();
 
       if (res.ok && data.status === 'success') {
@@ -340,9 +340,9 @@ export const BatchScheduler: React.FC<BatchSchedulerProps> = ({
         <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 relative z-10">
           <div>
             <div className="flex items-center gap-2 mb-2 flex-wrap">
-              <span className="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold tracking-wider uppercase border border-emerald-500/30 flex items-center gap-1.5 shadow-xs">
-                <Radio className="w-3.5 h-3.5 text-emerald-400 animate-pulse" />
-                Live Automation Active
+              <span className="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold tracking-wider uppercase border border-amber-500/30 flex items-center gap-1.5 shadow-xs">
+                <Radio className="w-3.5 h-3.5 text-amber-400" />
+                Automation Paused
               </span>
               <span className="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-200 text-xs font-medium border border-indigo-500/30 flex items-center gap-1">
                 @_sparkwithin_hub_

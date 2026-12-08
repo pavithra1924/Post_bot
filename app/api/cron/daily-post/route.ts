@@ -302,6 +302,17 @@ export async function GET(req: NextRequest) {
     const searchParams = req.nextUrl.searchParams;
     const requestedType = (searchParams.get('type') || searchParams.get('category'))?.toLowerCase();
 
+    // Global kill-switch: stops all scheduled / external cron auto-posting until resumed
+    const autoPostPaused = process.env.AUTO_POST_PAUSED !== 'false';
+    const isManualTrigger = searchParams.get('manual') === 'true';
+
+    if (autoPostPaused && !isManualTrigger) {
+      return NextResponse.json({
+        status: 'paused',
+        message: 'Auto-posting bot is stopped/paused. Use the web app manual button (?manual=true) or set AUTO_POST_PAUSED=false to resume.',
+      });
+    }
+
     // Indian Standard Time (IST = UTC + 5:30)
     const nowUtc = Date.now();
     const istDate = new Date(nowUtc + 5.5 * 3600 * 1000);
